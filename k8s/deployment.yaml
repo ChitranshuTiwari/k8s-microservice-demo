@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: k8s-microservice-demo
+  labels:
+    app: k8s-microservice-demo
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: k8s-microservice-demo
+  template:
+    metadata:
+      labels:
+        app: k8s-microservice-demo
+    spec:
+      containers:
+        - name: app
+          image: k8s-microservice-demo:latest
+          ports:
+            - containerPort: 8080
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 3
+            periodSeconds: 5
+          resources:
+            requests:
+              memory: "64Mi"
+              cpu: "100m"
+            limits:
+              memory: "128Mi"
+              cpu: "200m"

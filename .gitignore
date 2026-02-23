@@ -1,0 +1,6 @@
+server
+*.exe
+*.test
+vendor/
+.env
+.DS_Store
