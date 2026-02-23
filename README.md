@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/ChitranshuTiwari/k8s-microservice-demo/actions/workflows/ci.yml/badge.svg)](https://github.com/ChitranshuTiwari/k8s-microservice-demo/actions/workflows/ci.yml)
 
-> A hands-on DevOps portfolio project demonstrating containerization, orchestration, and CI/CD. Built for learning and GSoC preparation.
+> A hands-on DevOps portfolio project demonstrating containerization, orchestration, and CI/CD.
 
 A simple Go REST API demonstrating the full DevOps lifecycle: build → containerize → deploy to Kubernetes.
 
